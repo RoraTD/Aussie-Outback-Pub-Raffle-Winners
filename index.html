@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aussie Outback Pub Winners</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#000;
+    font-family:Arial, Helvetica, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.board{
+
+    width:1000px;
+
+    background:#000;
+
+    border:20px solid #c9972b;
+
+    box-shadow:
+    0 0 15px #ffd700,
+    0 0 30px #ffd700,
+    0 0 45px #ffd700;
+
+    padding:30px;
+
+    position:relative;
+}
+
+/* Flashing Bulbs */
+
+.board:before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-12px;
+    left:-12px;
+    right:-12px;
+    bottom:-12px;
+
+    border-radius:5px;
+
+    background:
+    repeating-radial-gradient(
+    circle,
+    #fff 0px,
+    #fff 5px,
+    transparent 7px,
+    transparent 28px
+    );
+
+    opacity:.85;
+
+    pointer-events:none;
+}
+
+.title{
+
+    text-align:center;
+
+    color:#ffbf4d;
+
+    font-size:58px;
+
+    font-weight:bold;
+
+    text-shadow:
+    0 0 8px #ffbf4d,
+    0 0 20px #ffbf4d;
+
+    margin-bottom:10px;
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#ffd27a;
+
+    font-size:46px;
+
+    font-style:italic;
+
+    margin-bottom:40px;
+
+    text-shadow:
+    0 0 10px #ffd27a;
+}
+
+.winner{
+
+    color:#ffbf4d;
+
+    text-align:center;
+
+    font-size:40px;
+
+    font-weight:bold;
+
+    margin:22px 0;
+
+    letter-spacing:1px;
+}
+
+.footer{
+
+    text-align:center;
+
+    color:#fff;
+
+    font-size:50px;
+
+    font-style:italic;
+
+    margin-top:40px;
+
+    text-shadow:
+    0 0 10px #fff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="board">
+
+<div class="title">
+AUSSIE OUTBACK PUB
+</div>
+
+<div class="subtitle">
+Raffle Winners
+</div>
+
+<div id="winnerList"></div>
+
+<div class="footer">
+Congrats All Winners
+</div>
+
+</div>
+
+<script>
+
+function loadWinners(){
+
+fetch("winners.json?" + Date.now())
+
+.then(response => response.json())
+
+.then(data => {
+
+let html="";
+
+data.winners.forEach(w => {
+
+html += `
+<div class="winner">
+${w.date}: ${w.name} : ${w.amount}
+</div>
+`;
+
+});
+
+document.getElementById("winnerList").innerHTML = html;
+
+});
+
+}
+
+loadWinners();
+
+setInterval(loadWinners,60000);
+
+</script>
+
+</body>
+</html>
